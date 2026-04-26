@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad II - Ingeniería de Software - Kevin Muñoz</title>
+
+<style>
+    :root {
+        --primary-blue: #003366; /* El azul profundo de tu logo */
+        --bg-color: #F4F4F4; /* Gris muy claro de fondo */
+        --text-dark: #333333; /* Gris oscuro para texto */
+        --navbar-height: 70px; /* Altura de la barra de navegación */
+    }
+
+    body {
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 0; /* Eliminamos el padding superior para el navbar */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh; /* Para asegurar que el contenido ocupe toda la altura */
+    }
+
+    /* --- ESTILOS DEL NAVBAR --- */
+    .navbar {
+        width: 100%;
+        height: var(--navbar-height);
+        background-color: #ffffff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: space-between; /* Logo a la izq, info a la der */
+        align-items: center;
+        padding: 0 40px; /* Espaciado interno lateral */
+        position: fixed; /* Mantiene la barra fija arriba */
+        top: 0;
+        left: 0;
+        z-index: 1000; /* Asegura que esté sobre todo lo demás */
+        box-sizing: border-box; /* Incluye padding en el ancho total */
+    }
+
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: var(--primary-blue);
+    }
+
+    .navbar-logo {
+        height: calc(var(--navbar-height) * 0.7); /* Logo proporcional al navbar */
+        width: auto;
+        margin-right: 15px;
+    }
+
+    .navbar-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .navbar-user-info {
+        display: flex;
+        flex-direction: column; /* Apila nombre y grupo */
+        align-items: flex-end; /* Alinea texto a la derecha */
+        color: var(--primary-blue);
+    }
+
+    .user-name {
+        font-weight: 600;
+        font-size: 1.1rem;
+    }
+
+    .user-group {
+        font-size: 0.9rem;
+        color: #777; /* Un gris más suave para el grupo */
+    }
+
+    /* --- ESTILOS DEL CONTENIDO PRINCIPAL --- */
+    .main-content {
+        margin-top: calc(var(--navbar-height) + 40px); /* Espacio para que no lo tape el navbar */
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .Titles {
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .ExerciseTitle {
+        color: var(--primary-blue);
+        font-size: 2rem;
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .IndexDiv {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 500px;
+        box-sizing: border-box;
+    }
+
+    ul.Index {
+        list-style: none;
+        padding: 0;
+    }
+
+    ul.Index li {
+        margin-bottom: 15px;
+    }
+
+    ul.Index li a {
+        display: block;
+        padding: 12px 20px;
+        background-color: #ffffff;
+        color: var(--primary-blue);
+        text-decoration: none;
+        border: 2px solid var(--primary-blue);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    ul.Index li a:hover {
+        background-color: var(--primary-blue);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    ul.Index li a:active,
+    ul.Index li a:focus-visible {
+        background-color: var(--primary-blue);
+        border-color: var(--primary-blue);
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.htm" class="navbar-brand">
+            <img src="LOGOUNI.png" alt="Logo" class="navbar-logo">
+            <span class="navbar-title">Test II Unidad</span>
+        </a>
+
+        <div class="navbar-user-info">
+            <span class="user-name">Kevin Muñoz</span>
+            <span class="user-group">4T2-SIS</span>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="Titles">
+            <h2 class="ExerciseTitle">Ejercicios Disponibles</h2>
+        </div>
+
+        <div class="IndexDiv">
+            <ul class="Index">
+                <li><a href="crucigrama Unidad ll.htm">Crucigrama</a></li>
+                <li><a href="Empareja oraciones Unidad ll.htm">Emparejar oraciones</a></li>
+                <li><a href="organizar oraciones 2.htm">Organizar oración 1</a></li>
+                <li><a href="organizar oraciones 3.htm">Organizar oración 2</a></li>
+                <li><a href="organizar oraciones 4.htm">Organizar oración 3</a></li>
+                <li><a href="organizar oraciones 5.htm">Organizar oración 4</a></li>
+                <li><a href="organzar oraciones Unidad ll.htm">Organizar oración 5</a></li>
+                <li><a href="quiz ll unidad.htm">Quiz</a></li>
+                <li><a href="completa oracion.htm">Completar oraciones</a></li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
