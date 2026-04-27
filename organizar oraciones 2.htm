@@ -2,8 +2,9 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en" prefix="dc: http://purl.org/dc/elements/1.1/">
 <head><meta name="author" content="Created with Hot Potatoes by Half-Baked Software, registered to Gabriel."/><meta name="keywords" content="Hot Potatoes, Hot Potatoes, Half-Baked Software, Windows, University of Victoria"/>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
-<meta name="dc:creator" content="Gabriel" />
+<meta name="dc:creator" content="Kevin" />
 <meta name="dc:title" content="Organiza la oracion" />
 
 
@@ -657,7 +658,7 @@ div.CardStyleCentered{
 
 .navbar {
     width: 100%;
-    height: var(--navbar-height);
+    min-height: var(--navbar-height);
     background-color: #ffffff;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     display: flex;
@@ -676,12 +677,16 @@ div.CardStyleCentered{
     align-items: center;
     text-decoration: none;
     color: var(--primary-blue);
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .navbar-logo {
     height: calc(var(--navbar-height) * 0.7);
     width: auto;
     margin-right: 15px;
+    max-width: 90px;
+    object-fit: contain;
 }
 
 .navbar-title {
@@ -689,6 +694,10 @@ div.CardStyleCentered{
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    color: #003366 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .navbar-user-info {
@@ -696,16 +705,25 @@ div.CardStyleCentered{
     flex-direction: column;
     align-items: flex-end;
     color: var(--primary-blue);
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 2px;
+    line-height: 1.1;
 }
 
 .user-name {
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    color: #003366 !important;
+    margin: 0;
+    line-height: 1.15;
 }
 
 .user-group {
     font-size: 0.9rem;
     color: #777;
+    margin: 0;
+    line-height: 1.1;
 }
 
 /* Ajustes visuales modernos para igualar estilo del index y modulos anteriores. */
@@ -847,12 +865,6 @@ div.Feedback{
     .navbar{
         padding: 0 16px;
     }
-    .navbar-title{
-        font-size: 1.05rem;
-    }
-    .user-name{
-        font-size: 0.95rem;
-    }
     .ExerciseTitle{
         font-size: 1.5rem;
     }
@@ -861,6 +873,42 @@ div.Feedback{
     }
 }
 
+@media (max-width: 1024px) {
+	body { padding-left: 1.25rem; padding-right: 1.25rem; }
+	.navbar { padding: 0 1.5rem; }
+	.ExerciseTitle { font-size: 1.3rem; }
+	.NavButtonBar { flex-wrap: wrap; }
+}
+@media (max-width: 768px) {
+	:root { --navbar-height: 70px; }
+	body { padding-top: 8.8rem; padding-left: 0.75rem; padding-right: 0.75rem; font-size: 15px; }
+	.navbar { height: auto; min-height: var(--navbar-height); padding: 10px 20px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+	.navbar-brand { flex: 1 1 100%; justify-content: center; }
+	.navbar-logo { height: calc(var(--navbar-height) * 0.7); max-width: 90px; margin-right: 10px; }
+	.navbar-title { font-size: 1.05rem; }
+	.navbar-user-info { flex: 1 1 100%; align-items: center; text-align: center; width: 100%; margin-top: 0; gap: 2px; line-height: 1.1; }
+	.user-name { font-size: 1.1rem; }
+	.user-group { font-size: 0.9rem; }
+	#ContainerDiv { flex-direction: column; gap: 0.6rem; }
+	div.ReadingContainer, div.ExerciseContainer { min-width: 0; width: 100%; }
+	.NavButtonBar { gap: 0.5rem; margin: 0.4rem auto; }
+	.NavButton, .FuncButton { padding: 0.5rem 0.75rem; font-size: 0.95rem; min-width: 3.1rem; }
+	.QuestionText, .Answer, li.QuizQuestion { font-size: 0.97rem; }
+	ol.MCAnswers, ol.MSelAnswers { padding: 0.8rem; }
+	div.Feedback { top: 12%; width: min(540px, 94vw); padding: 0.9rem; }
+}
+@media (max-width: 480px) {
+	body { font-size: 14px; padding-left: 0.55rem; padding-right: 0.55rem; }
+	.ExerciseTitle { font-size: 1.1rem; }
+	.navbar { padding: 14px 16px; }
+	.navbar-title { font-size: 1rem; }
+	.navbar-logo { max-width: 72px; margin-right: 10px; }
+	#Instructions { font-size: 0.92rem; }
+	.NavButtonBar { justify-content: space-between; }
+	.NavButton, .FuncButton { flex: 1 1 calc(33.33% - 0.5rem); min-width: 0; padding: 0.5rem 0.45rem; font-size: 0.88rem; }
+	table.CrosswordGrid tbody tr td { width: 1.2em; height: 1.2em; font-size: 115%; }
+	div.Feedback { top: 10%; width: 95vw; }
+}
 </style>
 
 <script>
@@ -1564,7 +1612,7 @@ function DisplayExercise(StuffToDisplay){
 
 
 
-<button class="NavButton" onclick="location='index.htm'; return false;"> Index </button>
+<button class="NavButton" onclick="location='index.htm'; return false;"> Inicio </button>
 
 
 
@@ -1640,7 +1688,7 @@ function DisplayExercise(StuffToDisplay){
 
 
 
-<button class="NavButton" onclick="location='index.htm'; return false;"> Index </button>
+<button class="NavButton" onclick="location='index.htm'; return false;"> Inicio </button>
 
 
 
